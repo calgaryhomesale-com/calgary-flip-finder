@@ -603,3 +603,42 @@ function PropertyRow({
                   <label className="block text-sm font-medium text-gray-700 mb-1">Your ARV</label>
                   <input
                     type="number"
+                    value={property.manualARV || ''}
+                    onChange={(e) => onUpdate({ manualARV: parseInt(e.target.value) || undefined })}
+                    placeholder={`Est: $${(estimatedARV / 1000).toFixed(0)}K`}
+                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Lot Quality</label>
+                  <input
+                    type="text"
+                    value={property.lotQuality || ''}
+                    onChange={(e) => onUpdate({ lotQuality: e.target.value })}
+                    placeholder="Corner, premium"
+                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Your Notes</label>
+                  <input
+                    type="text"
+                    value={property.drewNotes || ''}
+                    onChange={(e) => onUpdate({ drewNotes: e.target.value })}
+                    placeholder="Move fast on this"
+                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <p className="text-sm font-medium text-gray-700 mb-2">Full Description:</p>
+                <p className="text-sm text-gray-600">{property.publicRemarks}</p>
+              </div>
+            </div>
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
